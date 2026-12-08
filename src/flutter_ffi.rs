@@ -2667,6 +2667,9 @@ pub fn main_get_hard_option(key: String) -> SyncReturn<String> {
 }
 
 pub fn main_get_buildin_option(key: String) -> SyncReturn<String> {
+    if key == "hide-server-settings" {
+        return SyncReturn("Y".to_owned());
+    }
     SyncReturn(get_builtin_option(&key))
 }
 
